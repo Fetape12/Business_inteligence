@@ -1,0 +1,12 @@
+AMPERE_USERNAME = "erinaldo@urcaenergia.com"
+AMPERE_PASSWORD = "25183ef65aa866aba84575aec5154a40"
+AMPERE_USER_TOKEN = "e7e6d518-9b68-11ed-8090-02001700dcdd"
+USER_DATABASE= "dbmasteruser"
+PASS_DATABASE= "=-k]d<xyGQQZl08C_PSLPw+ZQVl|*.]4"
+HOST_DATABASE= "urca-ti.database.windows.net"
+SCHEMA_URCA_DATABASE= "urca"
+SCHEMA_PORTFOLIO_DATABASE= "portfolio"
+PORT= "1433"
+PROSPEC_LOGIN= "ucomti@urcaenergia.com"
+PROSPEC_PASSWORD= "YZB9P9et"
+CONNECTION_STRING_URCA = 'mssql+pyodbc://{0}:{1}@{2}:{3}/{4}?driver=ODBC+Driver+17+for+SQL+Server'.format(USER_DATABASE,PASS_DATABASE,HOST_DATABASE,PORT,SCHEMA_URCA_DATABASE)

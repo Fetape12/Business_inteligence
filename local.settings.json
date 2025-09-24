@@ -1,0 +1,22 @@
+{
+  "DATABASE_PORTFOLIO" : "portfolio",
+  "DATABASE_URCA" : "urca",
+  "SERVER" : "urca-ti.database.windows.net",
+  "USER" : "dbmasteruser",
+  "PASSWORD" : "=-k]d<xyGQQZl08C_PSLPw+ZQVl|*.]4",
+  "PORT" : "1433",
+
+  "URL_BASE_ZEUS" : "https://urca.zeusenergia.com.br",
+  "LOGIN_ZEUS" : "USERAPI",
+  "PASS_ZEUS" : "7AQF55zHubnBp8Br",
+
+  "TOKEN_BBCE" : "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb21wYW55SWQiOiJKeHkzNXJYUVlhRU5iQlczNUpvOTYwN09rajhMcG5kSyIsInRpbWVzdGFtcCI6MTY1OTQ1NDI2OTQ2OSwiaWF0IjoxNjU5NDU0MjY5fQ.uR0IJQKRRMR1wQ87hIYIbujrhUXnRxt1fkTQwqH_Sd0",
+  "USER_BBCE" : "ftartaro@urcaenergia.com",
+  "PASS_BBCE" : "Fe14032001@",
+
+  "URL_REFRESH_BI" : "https://prod-27.brazilsouth.logic.azure.com:443/workflows/9d4b9c08ae2044d6b81f92311f361c0c/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=jHTCCKByib_2aRbCWHAlFEFsmJ_HhuWk0yW_cQqMSa4",
+
+  "BOT_TELEGRAM_TOKEN": "6774558384:AAHIVDS2yKECVLwOYn460qLf1h17_fcoOjM",
+  "CHAT_ID_URCA": "-1002430433927",
+  "CHAT_ID_URCA_TESTE": "-1002436192513"
+ }

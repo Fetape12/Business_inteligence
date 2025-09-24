@@ -1,0 +1,202 @@
+﻿K,L,nome,N,O,Afluência,Defluência,Nível,S,Volume,U,Vertimento
+Rio Corumbá,,Corumbá IV,,,13,13,841.38,,76.58,,V = 13
+,,Corumbá III,,,40,25,770.32,,55.06,,V = 25
+,,Corumbá I,,,77,149,587.22,,58.94,,
+Rio Araguari,,Nova Ponte,,,67,175,801.31,,51.83,,
+,,Miranda,,,183,131,695.34,,77.29,,
+,,Amador Aguiar 1,,,145,162,,,23.95,,
+,,Amador Aguiar 2,,,162,152,,,39.99,,
+Rio S. Marcos,,Batalha,,,5,75,797,,73.18,,
+,,S. do Facão,,,95,95,748.44,,58.74,,
+Rio Paranaíba,,Theodomiro C. Santiago,,,161,237,646.57,,56.61,,
+,,Itumbiara,,,657,1831,514.52,,69.08,,
+,,C. Dourada,,,1419,1099,430.8,,75.85,,
+,,São Simão,,,1865,2059,395.23,,40.54,,
+Rio Pardo,,Caconde,,,18,37,847.17,,58.27,,
+,,E. Cunha,,,49,49,,,80.71,,
+,,A. S. Oliveira,,,41,43,,,87.36,,
+Rio Grande,,Camargos,,,38,38,912.21,,92.07,,
+,,Itutinga,,,40,40,,,92.62,,
+,,Funil Grande,,,87,79,,,90.01,,
+,,Furnas,,,215,713,761.53,,52.88,,
+,,M. Moraes,,,692,692,663.22,,72.72,,
+,,L. C. Barreto,,,694,861,621.06,,63.64,,
+,,Jaguara,,,877,839,,,78.67,,V = 168
+,,Igarapava,,,919,911,,,74.61,,V = 67
+,,V. Grande,,,880,903,494.16,,47.59,,
+,,P. Colômbia,,,838,774,466.44,,54.42,,
+,,Marimbondo,,,913,1319,437.29,,39.32,,
+,,A. Vermelha,,,1614,1614,377.79,,38.47,,
+Rio Verde,,Salto Rio Verde,,,69,83,,,94.41,,
+,,Salto Rio Verdinho,,,86,91,,,103.16,,
+Rio Claro,,Caçu,,,65,69,476.65,,81.78,,
+,,Barra dos Coqueiros,,,66,69,447.95,,97.37,,
+,,JLMG Pereira,,,69,68,,,93.15,,
+Rio Corrente,,Espora,,,34,54,580.09,,40.46,,
+Rio Piracicaba,,G. Amorim,,,14,15,,,93.04,,
+,,Sá Carvalho,,,15,15,,,35.71,,V = 1
+Rio Sto Antônio,,S. Grande,,,26,25,,,78.68,,V = 1
+,,P. Estrela,,,16,47,252.03,,37,,
+Rio Doce,,Risoleta Neves,,,62,65,,,84.87,,
+,,Baguari,,,188,162,,,68.45,,
+,,Aimorés,,,184,167,,,65.51,,
+,,Mascarenhas,,,198,205,,,3.84,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+Rio Pinheiros,,Billings,,,5,15,742.99,,65.86,,
+Rio Guarapiranga,,Guarapiranga,,,7,15,733.43,,57.22,,
+Rio Tiête,,Ponte Nova,,,1,8,759.04,,19.07,,
+,,E. de Souza,,,65,65,711.5,,41.73,,V = 65
+,,Barra Bonita,,,22,155,450.23,,85.21,,V = 52
+,,Bariri,,,185,149,,,80.32,,V = 20
+,,Ibitinga,,,180,167,,,69.58,,
+,,Promissão,,,158,216,382.39,,60.89,,
+,,N. Avanhadava,,,274,297,,,94.18,,
+,,Três Irmãos,,,338,771,326.55,,68.99,,
+Rio Tibagi,,Gov. J. Canet Jr,,,95,104,632.12,,65.14,,V = 30
+Rio Paranapanema,,Jurumirim,,,1,92,564.76,,57,,
+,,Piraju,,,98,98,,,100,,
+,,Chavantes,,,80,203,470.34,,54.57,,
+,,Ourinhos,,,191,189,,,93.85,,
+,,Salto Grande,,,218,238,,,82.71,,
+,,Canoas II,,,238,235,,,96.9,,
+,,Canoas I,,,239,236,,,89.54,,
+,,Capivara,,,420,802,329.28,,57.02,,
+,,Taquaruçu,,,778,719,,,86.63,,
+,,Rosana,,,751,726,,,84.66,,
+Rio Paraná,,I. Solteira,,,3942,3808,326.63,,70.91,,
+,,Jupiá,,,4757,4794,,,86.28,,
+,,P. Primavera,,,4906,4906,,,13.91,,
+,,Itaipu,,,5868,6170,219.28,,94.97,,
+Rio Jaguari,,Jaguari,,,6,33,616.09,,56.78,,V = 10
+Rio do Peixe,,Picada,,,16,16,,,32.94,,
+Rio Paraibuna,,Sobragi,,,33,33,,,71.2,,V = 2
+0,,Lajes,,,1,7,413.35,,89.01,,V = 7
+0,,Fontes,,,29,23,,,0,,
+0,,N.Peçanha,,,102,102,,,0,,
+0,,P.Passos,,,123,124,,,92.48,,
+0,,Tocos,,,8,5,442.38,,14.11,,V = 5
+0,,Transf. Tocos,,,0,3,0,,0,,
+0,,Santana,,,124,0,362.96,,65.04,,
+0,,Vigário,,,124,117,398.73,,90.37,,V = 117
+Rio Paraíba do Sul,,Paraibuna,,,50,102,708.11,,63.47,,
+,,S. Branca,,,114,127,614.96,,46.69,,
+,,Funil,,,183,174,453.96,,33.61,,
+,,S. Cecília,,,193,74,,,74.94,,V = 74
+,,Transf. Sta Cecília,,,0,122,,,0,,
+,,Anta,,,159,115,251.32,,82,,
+,,Simplício,,,51,51,,,92.29,,
+,,Ilha dos Pombos,,,186,186,,,97.67,,
+Bacias,,Armaz,,ENA dia,ENA Armaz,ENA Bruta,Ger Verif,,Ger Prog,,
+PNB,,56.3,,71,69,70,3841,,2557,,
+GRA,,51.9,,55,54,56,3390,,2840,,
+TIE,,70.4,,61,63,64,567,,325,,
+PRN,,56,,34,33,35,982,,850,,
+PAR,,70.7,,71,70,70,6986,,5711,,
+SUL,,58.4,,69,69,69,700,,646,,
+PRG,,69.2,,95,64,93,180,,225,,
+DOC,,36.1,,47,46,46,199,,186,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+Rio Manso,,Manso,,,109,109,284.59,,70.76,,
+Rio Itiquira,,Itiquira I,,,39,39,,,89.54,,
+,,Itiquira II,,,39,37,,,0,,
+Rio Correntes,,P. Pedra,,,61,96,,,50.21,,V = 45
+Rio Jauru,,Jauru,,,64,64,,,4.17,,
+Rio Jordão,,Sta. Clara,,,87,97,805.19,,101.54,,V = 33
+,,Fundão,,,109,121,,,36,,V = 21
+,,Jordão,,,141,12,610.05,,100.67,,V = 1
+Rio Iguaçu,,G. B. Munhoz,,,559,653,741.35,,97.68,,
+,,G. Ney Braga,,,812,745,606.72,,94.22,,
+,,S. Santiago,,,886,726,503.13,,85.82,,
+,,S. Osório,,,747,760,,,93.78,,
+,,Gov. José Richa,,,1028,885,,,81.85,,
+,,Capanema,,,0,852,,,0,,
+,,Baixo Iguaçu,,,995,992,,,61,,V = 63
+Rio Canoas,,São Roque,,,477,471,760.48,,105.38,,V = 217
+,,Garibaldi,,,547,563,705.33,,114.32,,V = 144
+,,Campos Novos,,,624,639,659.8,,96,,V = 144
+Rio Passo Fundo,,Alzir Santos,,,55,44,,,60.04,,
+,,Passo Fundo,,,50,33,597.47,,94.41,,
+,,Foz do Chapecó,,,1528,1555,,,38.66,,V = 75
+Rio Chapecó,,Quebra Queixo,,,121,122,548.98,,99.58,,V = 32
+Rio Pelotas,,Barra Grande,,,192,388,646.5,,97.97,,
+,,Machadinho,,,1124,962,479.11,,93.44,,
+,,Itá,,,1088,1350,369.6,,92.9,,
+Rio Jacuí,,Ernestina,,,21,21,489.54,,101.18,,V = 4
+,,Passo Real,,,173,173,321.49,,66.85,,V = 37
+,,Jacuí,,,194,190,,,23.39,,V = 190
+,,Itaúba,,,201,284,,,75.44,,
+,,D. Francisca,,,294,241,,,107.6,,V = 8
+Rio Taquari-Antas,,Castro Alves,,,48,70,,,18,,
+,,Monte Claro,,,103,100,,,21.01,,V = 20
+,,14 de Julho,,,107,104,,,42,,
+Rio Capivari,,G. P. Souza,,,17,9,837.88,,51.95,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+Bacias,,Armaz,,ENA dia,ENA Armaz,ENA Bruta,Ger Verif,,Ger Prog,,
+IGU,,93.2,,99,102,104,3371,,3364,,
+JAC,,68.1,,38,30,41,429,,756,,
+URY,,97.4,,88,81,92,4675,,5584,,
+CAP,,51.6,,76,64,64,53,,69,,
+PRG,,69.2,,95,64,93,180,,225,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+Rio Tocantins,,Serra da Mesa,,,84,570,449.86,,63.48,,
+,,Cana Brava,,,581,644,332.42,,79.69,,
+,,São Salvador,,,641,627,,,69.35,,
+,,Peixe Angical,,,791,978,262.22,,59.08,,
+,,Lajeado,,,446,857,211.64,,17.06,,
+,,Estreito,,,1170,1110,155.5,,88.81,,
+,,Tucuruí,,,1222,2475,71.51,,81.81,,
+Rio Preto,,Queimado,,,13,50,825.08,,67.45,,
+Rio São Francisco,,Três Marias,,,142,434,567.22,,68.56,,
+,,Sobradinho,,,400,1064,388.38,,50.88,,
+,,Luiz Gonzaga,,,930,782,303.55,,89.77,,
+,,Apolônio Sales,,,782,138,,,75.6,,
+,,P. Afonso 4,,,689,689,,,67.46,,
+,,"P. Afonso 1,2,3",,,138,149,,,96.94,,
+,,Xingó,,,838,868,137.63,,56.1,,
+Rio Jequitinhonha,,Irapé,,,8,85,499.52,,64.92,,
+,,Itapebi,,,93,85,109.63,,63,,V = 38
+Rio Paraguaçu,,Pedra do Cavalo,,,6,12,112.6,,75.15,,
+Rio Parnaíba,,B. Esperança,,,116,266,302.75,,75.63,,
+Rio Aripuanã,,Dardanelos,,,31,31,,,40,,V = 31
+Rio Comemoração,,Rondon II,,,62,92,,,60.33,,
+Rio Jamari,,Samuel,,,1,174,83.88,,35.43,,
+Rio Guaporé,,Guaporé,,,31,31,,,95.89,,
+Rio Madeira,,Sto Antônio,,,5344,5377,70.96,,79.95,,
+,,Jirau,,,5310,5310,82.5,,0.94,,
+Rio Uatumã,,Balbina,,,408,949,50.4,,85.71,,
+Rio Araguari,,Cachoeira Caldeirão,,,708,761,,,106.66,,V = 225
+,,Ferreira Gomes,,,735,769,,,9.63,,
+,,Coaracy Nunes,,,718,733,,,95.88,,V = 407
+Rio Teles Pires,,Sinop,,,348,541,299.16,,63.12,,V = 84
+,,Colíder,,,534,680,,,-695.43,,V = 295
+,,Teles Pires,,,634,617,,,93.73,,
+,,São Manoel,,,622,651,,,141.26,,
+Rio Curuá-Una,,Curuá-Una,,,141,164,31.95,,94.37,,
+Rio Jari,,Sto Antônio do Jari,,,930,930,,,120.79,,V = 223
+Rio Paraopeba,,Retiro Baixo,,,19,21,614.35,,16.58,,V = 21
+Rio Xingu,,Belo Monte,,,258,307,,,79.04,,
+,,Pimental,,,972,796,,,-36.93,,
+0,,Canal Pereira Barreto,,,-267,0,,,0,,
+0,,Desvio Jordão,,,0,126,,,0,,

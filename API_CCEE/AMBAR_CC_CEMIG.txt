@@ -1,0 +1,24 @@
+-2024- LEILÃO 500-W20723
+UHE Martins
+UHE Sinceridade
+UHE Marmelos
+PCH Machado Mineiro
+
+-2023- LEILÃO 500-Y17124
+| Usina                | Tipo | Código (CEG ANEEL)     | De quem (vendedora)          |
+| -------------------- | ---- | ---------------------- | ---------------------------- |
+| Anil                 | CGH  | **CGH.PH.MG.000103-1** | **Cemig GT**.                |
+| Jacutinga            | CGH  | **CGH.PH.MG.001220-3** | **Cemig GT**.                |
+| Lages Coromandel     | CGH  | **CGH.PH.MG.002225-0** | **Cemig GT**.                |
+| Pissarrão            | CGH  | **CGH.PH.MG.002055-9** | **Cemig GT**.                |
+| Rio de Pedras        | PCH  | **PCH.PH.MG.002345-0** | **Cemig GT**.                |
+| Salto Morais         | CGH  | **CGH.PH.MG.002656-5** | **Cemig GT**.                |
+| Santa Luzia          | CGH  | **CGH.PH.MG.027421-6** | **Cemig GT**.                |
+| Santa Marta          | CGH  | **CGH.PH.MG.026725-2** | **Cemig GT**.                |
+| São Bernardo         | PCH  | **PCH.PH.MG.026798-8** | **Cemig GT**.                |
+| Sumidouro            | CGH  | **CGH.PH.MG.002782-0** | **Cemig GT**.                |
+| Xicão                | CGH  | **CGH.PH.MG.003059-7** | **Cemig GT**.                |###
+| Bom Jesus do Galho   | CGH  | **CGH.PH.MG.000284-4** | **Cemig GT**.                |
+| Salto do Paraopeba   | PCH  | **PCH.PH.MG.002633-6** | **Horizontes Energia S.A.**  |
+| Salto do Passo Velho | PCH  | **PCH.PH.SC.002173-3** | **Horizontes Energia S.A.**  |
+| Salto Voltão         | PCH  | **PCH.PH.SC.003047-3** | **Horizontes Energia S.A.**  |

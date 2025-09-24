@@ -1,0 +1,53 @@
+
+DC coloca pra rodar o DC ONS normal preliminar.
+Pegar as restrições elétricas RE
+
+Mas ainda vai faltar o vazões.rv1:
+Vai la no site da ONS: https://sintegre.ons.org.br/sites/9/13/79//paginas/servicos/historico-de-produtos.aspx?produto=Arquivos%20dos%20modelos%20de%20gera%C3%A7%C3%A3o%20de%20cen%C3%A1rios%20de%20vaz%C3%B5es
+
+para gerar as próximas revisões é preciso: pois precisa transformar os prevs para as próximas semanas.
+MODIF.DAT, POSTOS.DAT, REGRAS.DAT, VAZOES.DAT.
+para rodar o GEVAZP e gerar o vazões.rvx
+
+
+Dai executa o deck da RV1 ons_to_ccee 	
+
+Depois roda a PROXIMA REVISAO
+DCAAAAMM_RVX_prel 
+
+coloca o deck la
+
+INTERSEMNAL:
+dadgnl, pega de um estudo passado de decomp isolado é uma das saídas do decomp.
+
+agora vc tem o base para intersemanal. Gerar Decks.
+
+AJEITAR BELO MONTE E PIMENTAL no VOLMAX
+---------------------------------------------------------------------------------
+É possível também criar o estudo intersemanal com RV1 ons_to_ccee direto, gera deck com RV1, apaga o RV1 do zip e já roda o intersemanal direto que já tem dadgnl la, e corrigir belo monte e pimental.
+
+SENSIBILIDADES PARA NW:
+ficar de olho no DGER.DAT que tem descrição dos meses.
+REE.DAT, tem informação de mês la tambem
+restricao-eletrica.csv, tem informação de mês também das restrições elétricas, que variam informação do mês. As informações que vao de um mês e acabam no mesmo mês, se estiver fazendo para um mês para frente, pode apagar. Todos que vao até um ano a frente precisa aumentar um mês a mais da data final da restrição. Todos os meses que começarem com o mês anterior soma mais um, a n  ser q a restrição acabe no mesmo mês e ano.
+------------------------------------------------
+COLOCA PRIMEIRO PATAMAR COM INFLEX E O PROXIMO COMO O QUE ESTAVA
+CONFIGURAÇÃO INFLEX
+CT   97   1   CUBATAO    1   209.0209.0    457.66209.0209.0    457.66209.0209.0    457.66
+CT   97   1   CUBATAO    2     0.0209.0    457.66  0.0209.0    457.66  0.0209.0    457.66
+
+DISTO:
+CT   24   2   J.LACER. C 1     0.0330.0    341.04  0.0330.0    341.04  0.0330.0    341.04
+CT   25   2   J.LACER. B 1     0.0220.0    397.24  0.0220.0    397.24  0.0220.0    397.24
+CT   26   2   J.LAC. A1  1     0.0 80.0    475.13  0.0 80.0    475.13  0.0 80.0    475.13
+CT   27   2   J.LAC. A2  1     0.0110.0    406.63  0.0110.0    406.63  0.0110.0    406.63
+VIRA:
+CT   24   2   J.LACER. C 1   300.0330.0    341.04300.0330.0    341.04300.0330.0    341.04
+CT   24   2   J.LACER. C 2     0.0330.0    341.04  0.0330.0    341.04  0.0330.0    341.04
+CT   25   2   J.LACER. B 1   110.0220.0    397.24110.0220.0    397.24110.0220.0    397.24
+CT   25   2   J.LACER. B 2     0.0220.0    397.24  0.0220.0    397.24  0.0220.0    397.24
+CT   26   2   J.LAC. A1  1    40.0 80.0    475.13 40.0 80.0    475.13 40.0 80.0    475.13
+CT   26   2   J.LAC. A1  2     0.0 80.0    475.13  0.0 80.0    475.13  0.0 80.0    475.13
+CT   27   2   J.LAC. A2  1    55.0110.0    406.63 55.0110.0    406.63 55.0110.0    406.63
+CT   27   2   J.LAC. A2  2     0.0110.0    406.63  0.0110.0    406.63  0.0110.0    406.63
+
