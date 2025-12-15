@@ -1,0 +1,50 @@
+elasticidades:
+  CPC:
+    beta0: 0.650
+    ndp0: 1.0
+    dp0: 0.251
+    beta1: 0.004
+    ndp1: 0.0
+    dp1: 0.000
+  IT:
+    beta0: 0.738
+    ndp0: 0.2
+    dp0: 0.182
+    beta1: 0.014
+    ndp1: 0.0
+    dp1: 0.002
+  CC_Pop:
+    beta0: 0.972
+    ndp0: -0.9
+    dp0: 0.151
+    beta1: 0.022
+    ndp1: -1.0
+    dp1: 0.000
+  CO_Pop:
+    beta0: 0.143
+    ndp0: 0.3
+    dp0: 0.721
+    beta1: 0.033
+    ndp1: 0.0
+    dp1: 0.004
+fatores_deslocamento:
+  CPC:
+    N: 1.178
+    NE: 1.218
+    SECO: 0.931
+    S: 0.914
+  IT:
+    N: 1.135
+    NE: 0.891
+    SECO: 0.936
+    S: 1.191
+  CC_Pop:
+    N: 0.945
+    NE: 1.373
+    SECO: 0.888
+    S: 1.039
+  CO_Pop:
+    N: 0.955
+    NE: 1.352
+    SECO: 0.807
+    S: 1.135

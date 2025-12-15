@@ -1,0 +1,112 @@
+horizonte:
+  inicio: 2026
+  fim: 2030
+subsistemas: ["N", "NE", "SECO", "S"]
+auto_fetch: true
+sin_label: "SIN"
+moedas:
+  referencia: "R$ de 2025"
+inflacao_alvo: 3.0
+base_ano_realizado: 2025
+load_factors:
+  N: 0.66
+  NE: 0.68
+  SECO: 0.73
+  S: 0.71
+instantaneous_multiplier: 1.03
+sources:
+  # -------------------------
+  # MACROECONOMIA (PIB, CENÁRIO)
+  # -------------------------
+  macro_ipeadata_pib_real_url: "https://www.ipeadata.gov.br/ExibeSerie.aspx?serid=1184389742"
+  macro_ipeadata_portal_url: "https://www.ipeadata.gov.br/pan.aspx"
+  macro_imf_weo_portal_url: "https://www.imf.org/en/publications/sprolls/world-economic-outlook-databases"
+  macro_imf_weo_brazil_profile_url: "https://www.imf.org/external/datamapper/profile/BRA"
+
+  # -------------------------
+  # EPE – CONSUMO E RESENHA
+  # -------------------------
+  epe_consumo_energia_url: "https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/consumo-de-energia-eletrica"
+  epe_resenha_mensal_url: "https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/resenha-mensal-do-mercado-de-energia-eletrica"
+
+  # -------------------------
+  # ONS – CARGA
+  # -------------------------
+  ons_carga_mensal_dataset_url: "https://dados.ons.org.br/dataset/carga-mensal"
+  ons_boletim_carga_acervo_url: "https://www.ons.org.br/paginas/conhecimento/acervo-digital/documentos-e-publicacoes?categoria=Boletim+Mensal+de+Carga"
+
+  # -------------------------
+  # CCEE – CONSUMO E MERCADO LIVRE / ACL
+  # -------------------------
+  ccee_dados_abertos_base_url: "https://dadosabertos.ccee.org.br/"
+  ccee_infomercado_org_url: "https://dadosabertos.ccee.org.br/organization/infomercado"
+  ccee_consumo_horario_perfil_agente_dataset_url: "https://dadosabertos.ccee.org.br/dataset/consumo_horario_perfil_agente"
+  ccee_consumo_ramo_atividade_dataset_url: "https://dadosabertos.ccee.org.br/dataset/consumo_ramo_atividade"
+  ccee_varejista_consumidor_dataset_url: "https://dadosabertos.ccee.org.br/dataset/varejista_consumidor"
+  ccee_mercado_mensal_pagina_url: "https://www.ccee.org.br/dados-e-analises/dados-mercado-mensal"
+
+  # -------------------------
+  # ANEEL / EPE – MMGD
+  # -------------------------
+  aneel_mmgd_dataset_url: "https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida"
+  aneel_mmgd_group_url: "https://dadosabertos.aneel.gov.br/group/geracao-distribuida"
+  epe_pdgd_mmgd_painel_url: "https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/painel-de-dados-de-micro-e-minigeracao-distribuida-pdgd-"
+
+  # -------------------------
+  # CLIMA – INMET / BDMEP
+  # -------------------------
+  inmet_bdmep_portal_url: "https://bdmep.inmet.gov.br/"
+  inmet_bdmep_info_url: "https://portal.inmet.gov.br/servicos/bdmep-dados-historicos"
+  clima_basedosdados_bdmep_url: "https://basedosdados.org/dataset/782c5607-9f69-4e12-b0d5-aa0f1a7a94e2"
+
+  # -------------------------
+  # PORTARIA 50 / REFERÊNCIAS
+  # -------------------------
+  nt_portaria50_epe_url: "https://www.epe.gov.br/sites-pt/publicacoes-dados-abertos/publicacoes/PublicacoesArquivos/publicacao-305/topico-690/NT-%20Portaria%2050_vers%C3%A3o_publica%C3%A7%C3%A3oFINAL3%201.pdf"
+  mme_portaria50_noticia_url: "https://www.gov.br/mme/pt-br/assuntos/noticias/portaria-do-mme-permite-que-consumidores-tenham-liberdade-de-escolha-e-melhores-precos"
+outputs:
+  excel_prefix: "tabelas"
+  diagnostico_prefix: "diagnosticos"
+references:
+  tabela9_mmgd:
+    - {year: 2025, subsystem: "N", mwmed: 494}
+    - {year: 2026, subsystem: "N", mwmed: 599}
+    - {year: 2027, subsystem: "N", mwmed: 673}
+    - {year: 2028, subsystem: "N", mwmed: 743}
+    - {year: 2029, subsystem: "N", mwmed: 812}
+    - {year: 2025, subsystem: "NE", mwmed: 1431}
+    - {year: 2026, subsystem: "NE", mwmed: 1702}
+    - {year: 2027, subsystem: "NE", mwmed: 1884}
+    - {year: 2028, subsystem: "NE", mwmed: 2044}
+    - {year: 2029, subsystem: "NE", mwmed: 2188}
+    - {year: 2025, subsystem: "SECO", mwmed: 3557}
+    - {year: 2026, subsystem: "SECO", mwmed: 4094}
+    - {year: 2027, subsystem: "SECO", mwmed: 4483}
+    - {year: 2028, subsystem: "SECO", mwmed: 4857}
+    - {year: 2029, subsystem: "SECO", mwmed: 5224}
+    - {year: 2025, subsystem: "S", mwmed: 1355}
+    - {year: 2026, subsystem: "S", mwmed: 1498}
+    - {year: 2027, subsystem: "S", mwmed: 1618}
+    - {year: 2028, subsystem: "S", mwmed: 1735}
+    - {year: 2029, subsystem: "S", mwmed: 1846}
+  tabela10_carga:
+    - {year: 2025, subsystem: "N", mwmed: 8115}
+    - {year: 2026, subsystem: "N", mwmed: 8702}
+    - {year: 2027, subsystem: "N", mwmed: 8946}
+    - {year: 2028, subsystem: "N", mwmed: 9225}
+    - {year: 2029, subsystem: "N", mwmed: 9499}
+    - {year: 2025, subsystem: "NE", mwmed: 13438}
+    - {year: 2026, subsystem: "NE", mwmed: 14170}
+    - {year: 2027, subsystem: "NE", mwmed: 14758}
+    - {year: 2028, subsystem: "NE", mwmed: 15418}
+    - {year: 2029, subsystem: "NE", mwmed: 15986}
+    - {year: 2025, subsystem: "SECO", mwmed: 45722}
+    - {year: 2026, subsystem: "SECO", mwmed: 47882}
+    - {year: 2027, subsystem: "SECO", mwmed: 49770}
+    - {year: 2028, subsystem: "SECO", mwmed: 51557}
+    - {year: 2029, subsystem: "SECO", mwmed: 53181}
+    - {year: 2025, subsystem: "S", mwmed: 14267}
+    - {year: 2026, subsystem: "S", mwmed: 14644}
+    - {year: 2027, subsystem: "S", mwmed: 15169}
+    - {year: 2028, subsystem: "S", mwmed: 15720}
+    - {year: 2029, subsystem: "S", mwmed: 16292}

@@ -1,0 +1,39 @@
+capacidade_fatorial:
+  N:
+    residencial: 0.20
+    comercial: 0.21
+    industrial: 0.22
+    rural_outros: 0.23
+  NE:
+    residencial: 0.22
+    comercial: 0.23
+    industrial: 0.24
+    rural_outros: 0.25
+  SECO:
+    residencial: 0.19
+    comercial: 0.20
+    industrial: 0.21
+    rural_outros: 0.22
+  S:
+    residencial: 0.18
+    comercial: 0.19
+    industrial: 0.20
+    rural_outros: 0.21
+cronograma_subsidios:
+  - ano: 2024
+    desconto_tusd_fioB: 100
+  - ano: 2025
+    desconto_tusd_fioB: 90
+  - ano: 2026
+    desconto_tusd_fioB: 80
+  - ano: 2027
+    desconto_tusd_fioB: 70
+  - ano: 2028
+    desconto_tusd_fioB: 60
+  - ano: 2029
+    desconto_tusd_fioB: 50
+  - ano: 2030
+    desconto_tusd_fioB: 40
+elasticidade_preco: -0.3
+elasticidade_pib: 0.6
+elasticidade_tarifa: -0.2

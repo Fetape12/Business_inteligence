@@ -1,0 +1,28 @@
+submercados:
+  N:
+    K: 37
+    beta0_star: 1.182
+    dp0: 0.066
+    beta1: -0.084
+    dp1: 0.003
+  NE:
+    K: 48
+    beta0_star: 1.038
+    dp0: 0.025
+    beta1: -0.068
+    dp1: 0.001
+  SECO:
+    K: 45
+    beta0_star: 0.158
+    dp0: 0.030
+    beta1: -0.061
+    dp1: 0.001
+  S:
+    K: 45
+    beta0_star: 0.420
+    dp0: 0.016
+    beta1: -0.054
+    dp1: 0.001
+ajustes:
+  ultimo_periodo_realizado: 2025
+  suavizacao: 0.25

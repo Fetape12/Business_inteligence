@@ -1,0 +1,35 @@
+base:
+  descricao: "Cenário central com projeções Focus set./2025 alinhadas à NT 2ª RQ."
+  choque_pib: 0.0
+  choque_mmgd: 0.0
+  choque_acl: 0.0
+alto_pib:
+  descricao: "PIB +0,5 p.p. ao ano entre 2026 e 2030."
+  choque_pib: 0.5
+  choque_mmgd: 0.0
+  choque_acl: 0.0
+baixo_pib:
+  descricao: "PIB -0,5 p.p. ao ano entre 2026 e 2030."
+  choque_pib: -0.5
+  choque_mmgd: 0.0
+  choque_acl: 0.0
+mmgd_alto:
+  descricao: "Trajetória de MMGD 15% acima da base."
+  choque_pib: 0.0
+  choque_mmgd: 0.15
+  choque_acl: 0.0
+mmgd_baixo:
+  descricao: "Trajetória de MMGD 15% abaixo da base."
+  choque_pib: 0.0
+  choque_mmgd: -0.15
+  choque_acl: 0.0
+acl_rapida:
+  descricao: "Migração ACL (Portaria 50) 20% mais rápida."
+  choque_pib: 0.0
+  choque_mmgd: 0.0
+  choque_acl: 0.2
+acl_lenta:
+  descricao: "Migração ACL (Portaria 50) 20% mais lenta."
+  choque_pib: 0.0
+  choque_mmgd: 0.0
+  choque_acl: -0.2

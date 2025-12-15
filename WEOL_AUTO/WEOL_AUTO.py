@@ -1,280 +1,387 @@
-import pandas as pd
-import zipfile
-import chardet
-from datetime import datetime
-import calendar
-from datetime import datetime, timedelta
+# -*- coding: utf-8 -*-
+"""
+Atualização de DADGER com WEOL (Urca) — versão organizada e comentada.
+
+Principais melhorias:
+- Organização em classe (WEOLDadgerUpdater) com responsabilidades claras.
+- Tipagem, docstrings e mensagens de log mais explícitas.
+- Correção do uso de calendar.monthrange(ano, mes).
+- Utilidades de datas e formatação centralizadas.
+- Mapeamento seguro de subsistemas e patamares.
+- Construção da linha PQ de forma determinística, evitando concatenações confusas.
+- Cópia do DADGER para pasta-destino com estrutura mês/dia (locale PT-BR).
+"""
+
+from __future__ import annotations
+
 import os
 import shutil
-from datetime import datetime
+import calendar
 import locale
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from typing import Dict, List, Tuple, Optional
+
+import chardet
+import pandas as pd
 from sqlalchemy import create_engine, text
+
 import config
 
-def generate_dates(input_date: str):
-    # Converter a string de entrada para um objeto datetime
-    date_obj = datetime.strptime(input_date, "%Y%m%d")
 
-    # Somar 4 dias para a primeira data
-    date_1 = date_obj + timedelta(days=4)
+# =========================
+# Utilidades de Datas
+# =========================
 
-    # Somar 39 dias para a segunda data
-    date_2 = date_obj + timedelta(days=39)
-
-    # Retornar as datas formatadas
-    return date_1.strftime("%Y%m%d"), date_2.strftime("%Y%m%d")
-
-def contar_RV(data):
-    # Converte a data para o formato datetime
-    data = datetime.strptime(data, "%d/%m/%Y")
-    dia = data.day
-    ano = data.year
-    mes = data.month
-    ultimo_dia_mes = calendar.monthrange(dia, mes)[1]
-    ultimo_dia = datetime(ano, mes, ultimo_dia_mes).weekday()
-
-    #mes operativo termina com sexta? Tem um estagio a mais caso nao
-    if ultimo_dia == 4:
-        sexta_count = 0
-    else:
-        sexta_count = 1
-
-    # Conta as sextas-feiras no mês
-
-    for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
-        if calendar.weekday(ano, mes, dia) == 4:  # 4 corresponde a sexta-feira
-            sexta_count += 1
-
-    return sexta_count
-
-def proximo_sabado(date_obj):
-    # Se já for sábado, mantém a data, senão ajusta para o próximo sábado
-    dias_ate_sabado = (5 - date_obj.weekday()) % 7  # 5 representa sábado
-    if dias_ate_sabado == 0:
-        dias_ate_sabado = 7  # Garante que se for sábado, vá para o próximo
-
-    return date_obj + timedelta(days=dias_ate_sabado)
-
-# Função para detectar a codificação do arquivo
-def detectar_codificacao(caminho_arquivo):
-    with open(caminho_arquivo, 'rb') as f:
-        raw_data = f.read()
-    resultado = chardet.detect(raw_data)
-    print(f"A codificação do arquivo é: {resultado['encoding']}")
-    return resultado['encoding']
-
-def format_value(value):
+def gerar_datas(input_date: str) -> Tuple[str, str]:
     """
-    Formata os valores para garantir que tenham exatamente 5 caracteres:
-    - O ponto (.) é adicionado antes do preenchimento com zeros.
-    - Se o número for menor que 10000, adicionamos zeros à esquerda até completar 5 caracteres.
-    - Números de 5 ou mais dígitos não recebem o ponto e são mantidos como estão.
+    Recebe data 'YYYYMMDD' e devolve duas datas (D+4, D+39) no mesmo formato.
     """
-    value = int(value)  # Garante que o valor seja inteiro
-    if value < 10000:
-        return f"{value:04d}."  # Adiciona ponto e zeros à esquerda
-    return f"{value:05d}"  # Mantém como está se já tem 5 dígitos
+    d = datetime.strptime(input_date, "%Y%m%d")
+    return (d + timedelta(days=4)).strftime("%Y%m%d"), (d + timedelta(days=39)).strftime("%Y%m%d")
 
-def atualizar_dadger_rv_BDWEOL(dadger_path, codificacao,prox_REV=0):
 
-    data_hoje = datetime.today().strftime('%Y-%m-%d')
-    data_final = (datetime.today() - timedelta(days=1)).strftime('%Y-%m-%d')
-    query_weol = text(f"SELECT * FROM urca.weol WHERE data_publicacao = '{data_final}'")
-    with create_engine(config.CONNECTION_STRING_URCA).begin() as conn:
-        weol = pd.read_sql(query_weol, conn)
-    semanas = weol['data_previsao'].tolist()
-    semana_operativa_labels = []
-    for fim in semanas:
-        mes = fim.strftime('%m')
-        ano = fim.strftime('%Y')
-        semana_numero = (fim.day - 1) // 7 + 1
-        semana_operativa_labels.append(f"{ano}-{mes}-S{semana_numero}")
+def contar_rv(data_ddmmaa: str) -> int:
+    """
+    Conta quantos estágios semanais (sextas-feiras) existem no mês da data.
+    Regra histórica: se o último dia do mês NÃO for sexta-feira, considera-se 1 estágio a mais.
+    """
+    d = datetime.strptime(data_ddmmaa, "%d/%m/%Y")
+    ano, mes = d.year, d.month
 
-        X = [str(int(label.split('-')[2][-1])-1) for label in semana_operativa_labels]
-        rv_labels = [f"rv{i}" for i in X]
+    # Conta sextas-feiras do mês
+    _, ultimo_dia = calendar.monthrange(ano, mes)  # (weekday_do_primeiro_dia, qtd_dias)
+    sextas = sum(1 for dia in range(1, ultimo_dia + 1) if calendar.weekday(ano, mes, dia) == 4)
 
-        df_resultado = pd.DataFrame({
-            'Semana_Operativa': semana_operativa_labels,
-            'RV_Label': rv_labels
-            })
-    weol['RVX'] = df_resultado['RV_Label']
-        # Mapeando os id_subsistema para os nomes desejados
-    subsistema_map = {2: "S", 3: "NE", 4: "N"}
-    weol["subsistema"] = weol["id_subsistema"].map(subsistema_map)
+    # Se o último dia do mês NÃO for sexta, soma 1 estágio
+    ultimo_weekday = datetime(ano, mes, ultimo_dia).weekday()
+    if ultimo_weekday != 4:
+        sextas += 1
 
-    RV_TOTAL_MES = contar_RV(weol['data_previsao'][0].strftime("%d/%m/%Y"))
-    # Identificando o último valor único da coluna 'data_previsao'
-    #ultimo_data_previsao = weol['data_previsao'].unique()[-1]
+    return sextas
 
-    # Removendo as linhas onde 'data_previsao' é igual ao último valor único encontrado
-    datas_previsao = weol['data_previsao'].unique()
-    # Lista para armazenar os dicionários RVX
-    RV_LISTA = []
 
-    # Iterando pelos diferentes RVX presentes no DataFrame
-    for D in range(len(datas_previsao)):
-        rvx = weol[weol['data_previsao'] ==  weol['data_previsao'].unique()[D]]['RVX'].unique()[0]
-        rv_values_rvx = {}  # Dicionário para armazenar as informações de cada RVX
-        rvx_data = weol[(weol['RVX'] == rvx) & (weol['data_previsao'] == weol['data_previsao'].unique()[D])]
+def proximo_sabado(data: datetime) -> datetime:
+    """
+    Retorna o próximo sábado após 'data' (se já for sábado, retorna o sábado seguinte).
+    """
+    delta = (5 - data.weekday()) % 7
+    if delta == 0:
+        delta = 7
+    return data + timedelta(days=delta)
 
-        # Iterando pelos subsistemas dentro do RVX
-        for subsistema in rvx_data['subsistema'].unique():
-            subsistema_data = rvx_data[rvx_data['subsistema'] == subsistema]
 
-            # Criando um dicionário onde cada patamar tem um único valor associado
-            rv_values_rvx[subsistema] = {
-                row['patamar'].strip(): f"{row['geracao_prev']:.1f}" for _, row in subsistema_data.iterrows() #strip para tirar os espaços
-            }
-    
-        # Adiciona o dicionário específico de RVX à lista
-        RV_LISTA.append(rv_values_rvx)
+# =========================
+# Utilidades de Arquivo / Texto
+# =========================
 
-    for n in range(RV_TOTAL_MES-int(dadger_path[-1])+1):
+def detectar_codificacao(caminho_arquivo: str) -> str:
+    """
+    Detecta a codificação de um arquivo via chardet.
+    """
+    with open(caminho_arquivo, "rb") as f:
+        enc = chardet.detect(f.read()).get("encoding") or "utf-8"
+    print(f"[INFO] Codificação detectada: {enc}")
+    return enc
+
+
+def formatar_valor_patamar(valor: str | int | float) -> str:
+    """
+    Formata valores dos patamares para largura de 5 caracteres:
+    - Se < 10000: 4 dígitos + ponto (ex.: 123 -> '0123.')
+    - Se >= 10000: 5 dígitos sem ponto (ex.: 12345 -> '12345')
+    Observação: o WEOL vem com uma casa decimal; aqui usamos parte inteira conforme lógica original.
+    """
+    v = int(str(valor).split(".")[0])
+    if v < 10000:
+        return f"{v:04d}."
+    return f"{v:05d}"
+
+
+# =========================
+# Domínio: Atualizador de DADGER com WEOL
+# =========================
+
+SUBSISTEMA_MAP = {2: "S", 3: "NE", 4: "N"}          # id_subsistema -> rótulo interno
+SUBSISTEMA_PQ_ROTULO = {"S": "SUL", "NE": "NE", "N": "N"}  # rótulo interno -> rótulo que aparece no DADGER (registro PQ)
+
+
+@dataclass
+class WEOLRegistro:
+    """
+    Estrutura com valores por subsistema e patamar para um dado RVx.
+    Exemplo:
+    valores["S"]["Pesado"] = '1234.'   (já formatado)
+    """
+    valores: Dict[str, Dict[str, str]]  # subsistema -> {patamar: valor_formatado}
+
+
+class WEOLDadgerUpdater:
+    """
+    Responsável por:
+    1) Ler WEOL do banco (data_publicacao = D-1).
+    2) Calcular rótulos de RV por semana operativa (rv0, rv1, ...).
+    3) Organizar valores por RVx e subsistema/patamar.
+    4) Substituir linhas 'PQ' do DADGER conforme estágio (est) e subsistema.
+    5) Copiar DADGER para repositório datado (mês/dia).
+    """
+
+    def __init__(self, connection_string: str):
+        self._engine = create_engine(connection_string)
+
+    def carregar_weol(self, data_publicacao: Optional[datetime] = None) -> pd.DataFrame:
+        """
+        Carrega tabela urca.weol referente a data_publicacao (default: hoje-1).
+        """
+        if data_publicacao is None:
+            data_publicacao = datetime.today() - timedelta(days=1)
+        data_str = data_publicacao.strftime("%Y-%m-%d")
+
+        query = text(f"SELECT * FROM urca.weol WHERE data_publicacao = '{data_str}'")
+        with self._engine.begin() as conn:
+            df = pd.read_sql(query, conn)
+
+        if df.empty:
+            raise RuntimeError(f"Nenhum registro WEOL encontrado para data_publicacao={data_str}.")
+
+        # Tipagem/normalização de datas
+        if not pd.api.types.is_datetime64_any_dtype(df.get("data_previsao")):
+            df["data_previsao"] = pd.to_datetime(df["data_previsao"])
+
+        # Subsistema mapeado
+        df["subsistema"] = df["id_subsistema"].map(SUBSISTEMA_MAP)
+        if df["subsistema"].isna().any():
+            faltantes = df.loc[df["subsistema"].isna(), "id_subsistema"].unique().tolist()
+            raise ValueError(f"id_subsistema sem mapeamento: {faltantes}")
+
+        return df
+
+    @staticmethod
+    def _rotulo_semana_operativa(dt: pd.Timestamp) -> str:
+        """
+        Converte data fim da semana em rótulo 'YYYY-MM-S{n}' e RV = S{n}-1 -> rv{n-1}
+        """
+        ano = dt.strftime("%Y")
+        mes = dt.strftime("%m")
+        semana_num = (dt.day - 1) // 7 + 1
+        return f"{ano}-{mes}-S{semana_num}"
+
+    def _anotar_rvx(self, df: pd.DataFrame) -> pd.DataFrame:
+        """
+        Adiciona coluna 'RVX' ao WEOL com base na 'data_previsao'.
+        Regra: RV é (nº da semana operativa - 1).
+        """
+        semanas = df["data_previsao"].tolist()
+        rotulos_semana = [self._rotulo_semana_operativa(fim) for fim in semanas]
+        rv_nums = [int(r.split("-")[2].replace("S", "")) - 1 for r in rotulos_semana]
+        rv_labels = [f"rv{i}" for i in rv_nums]
+
+        # Atribuição por ordem (preserva cardinalidade de df)
+        df = df.copy()
+        df["Semana_Operativa"] = rotulos_semana
+        df["RVX"] = rv_labels
+        return df
+
+    @staticmethod
+    def _agrupar_por_rvx(df: pd.DataFrame) -> List[WEOLRegistro]:
+        """
+        Constrói uma lista de WEOLRegistro (um por RVX), contendo valores por subsistema/patamar.
+        """
+        registros: List[WEOLRegistro] = []
+
+        # para cada combinação de RVX e data_previsao (ordem cronológica)
+        for (rvx, data_prev), bloco in df.sort_values("data_previsao").groupby(["RVX", "data_previsao"]):
+            valores: Dict[str, Dict[str, str]] = {}
+
+            # por subsistema
+            for subs in bloco["subsistema"].unique():
+                sub_df = bloco[bloco["subsistema"] == subs]
+                # patamares esperados: Pesado, Medio, Leve (ajuste se necessário)
+                patamares = {}
+                for _, row in sub_df.iterrows():
+                    pat = str(row["patamar"]).strip()          # "Pesado", "Medio", "Leve"
+                    ger = row["geracao_prev"]                   # float
+                    patamares[pat] = formatar_valor_patamar(ger)
+
+                valores[subs] = patamares
+
+            registros.append(WEOLRegistro(valores=valores))
+
+        return registros
+
+    @staticmethod
+    def _montar_linha_pq(original: str,
+                         subsistema_rotulo: str,
+                         est: int,
+                         pesado: str,
+                         medio: str,
+                         leve: str) -> str:
+        """
+        Reconstrói uma linha 'PQ' mantendo campos obrigatórios e alinhamentos simples.
+        Formato-alvo:
+        PQ  {SUBSISTEMA_ROTULO}_EOL  {COD?}   {EST}   {PESADO}{MEDIO}{LEVE}\n
+        Observação: o DADGER PQ tem colunas fixas; aqui seguimos aproximação estável e legível.
+        """
+
+        # Divide pelo espaço para isolar os 4 primeiros tokens (PQ, registro, cod, est).
+        partes = original.rstrip("\n").split()
+        if len(partes) < 4:
+            # fallback: reconstroi do zero com est e valores
+            registro = f"{subsistema_rotulo}_EOL"
+            cod = "0"
+        else:
+            # PQ, registro, cod, est
+            registro = partes[1]
+            cod = partes[2]
+
+        # Ajusta registro para o subsistema correto
+        registro = f"{subsistema_rotulo}_EOL"
+
+        # Monta com espaçamentos previsíveis
+        # Notas:
+        # - est é inteiro (estágio)
+        # - valores já vêm com largura de 5 cada (ex.: '0123.'), então podem ser colados em sequência
+        linha = f"PQ  {registro:<12} {cod:>3}   {est:<2}   {pesado}{medio}{leve}\n"
+        return linha
+
+    def atualizar_dadger_com_weol(
+        self,
+        caminho_dadger: str,
+        codificacao: Optional[str] = None,
+        prox_rev: int = 0
+    ) -> None:
+        """
+        Atualiza linhas 'PQ' do DADGER com valores do WEOL por RV.
+        - prox_rev: deslocamento para começar a aplicar a partir de rv{prox_rev}.
+        """
+        df = self.carregar_weol()
+        df = self._anotar_rvx(df)
+
+        # total de RVs do mês (com a regra da última sexta)
+        data_referencia = df["data_previsao"].iloc[0].strftime("%d/%m/%Y")
+        total_rv_mes = contar_rv(data_referencia)
+
+        registros = self._agrupar_por_rvx(df)
+
+        if codificacao is None:
+            codificacao = detectar_codificacao(caminho_dadger)
+
+        with open(caminho_dadger, "r", encoding=codificacao) as f:
+            linhas = f.readlines()
+
+        # Itera estágios esperados no mês conforme arquivo alvo (rv0..rvK)
+        # n: 0 -> rv0, 1 -> rv1...
+        for n in range(total_rv_mes - int(caminho_dadger.strip()[-1]) + 1):
+            idx = n + prox_rev
+            if idx >= len(registros):
+                print(f"[WARN] Não há WEOLRegistro suficiente para rv{idx}. Parando a atualização.")
+                break
+
+            reg = registros[idx]
+
+            # percorre linhas e substitui PQ pertinentes
+            for i, linha in enumerate(linhas):
+                if not linha.startswith("PQ"):
+                    continue
+
+                partes = linha.split()
+                if len(partes) < 4:
+                    continue
+
+                # Ex.: registro: "SUL_EOL", "NE_EOL", "N_EOL"
+                registro = partes[1]
+                if not registro.endswith("_EOL"):
+                    continue
+
+                # Subsistema no DADGER: SUL, NE, N
+                subs_rotulo_pq = registro.replace("_EOL", "")
+                # Converte de rótulo PQ para rótulo interno (S, NE, N)
+                # (map invertido)
+                inv = {v: k for k, v in SUBSISTEMA_PQ_ROTULO.items()}
+                if subs_rotulo_pq not in inv:
+                    continue
+                subs_interno = inv[subs_rotulo_pq]
+
+                # estágio da linha
+                try:
+                    est_linha = int(partes[3])
+                except ValueError:
+                    continue
+
+                # Só atualiza a linha cujo estágio coincide com (n+1) do ciclo
+                if est_linha != (n + 1):
+                    continue
+
+                # Recupera valores por patamar
+                patamares = reg.valores.get(subs_interno, {})
+                try:
+                    pesado = patamares["Pesado"]
+                    medio = patamares["Medio"]
+                    leve = patamares["Leve"]
+                except KeyError as e:
+                    raise KeyError(f"Patamar ausente em WEOL para {subs_interno}: {e}")
+
+                # Reconstrói a linha PQ de forma determinística
+                nova = self._montar_linha_pq(
+                    original=linha,
+                    subsistema_rotulo=SUBSISTEMA_PQ_ROTULO[subs_interno],
+                    est=est_linha,
+                    pesado=pesado,
+                    medio=medio,
+                    leve=leve,
+                )
+                linhas[i] = nova
+
+        with open(caminho_dadger, "w", encoding=codificacao) as f:
+            f.writelines(linhas)
+
+        print("[OK] Arquivo DADGER atualizado com sucesso.")
+
+    @staticmethod
+    def copiar_dadger(destino_base: str, caminho_dadger: str) -> str:
+        """
+        Copia o DADGER para pasta destino estruturada por mês/dia (PT-BR).
+        Retorna o caminho final.
+        """
+        # Locale PT-BR para mostrar nome do mês
         try:
-            rv_values = RV_LISTA[n+prox_REV]
+            locale.setlocale(locale.LC_TIME, "pt_BR.utf8")
+        except locale.Error:
+            # fallback silencioso (alguns Windows usam "Portuguese_Brazil.1252")
+            try:
+                locale.setlocale(locale.LC_TIME, "Portuguese_Brazil.1252")
+            except locale.Error:
+                pass
 
-            with open(dadger_path, "r", encoding=codificacao) as file:
-                lines = file.readlines()
+        mes_nome = datetime.today().strftime("%B")
+        dia = datetime.today().strftime("%d")
+        numero_mes = str(datetime.today().month)
 
-            for i, line in enumerate(lines):
-                if line.startswith("PQ"):
-                    partes = line.split()
-                    if len(partes) < 5:
-                        continue
+        destino_final = os.path.join(destino_base, f"{numero_mes}_{mes_nome}", dia)
+        os.makedirs(destino_final, exist_ok=True)
 
-                    registro = partes[1]
-                    subsistema = registro.split("_")[0]
-
-                    if subsistema in ["SUL", "NE", "N"] and registro.endswith("_EOL"):
-                        est = partes[3]
-                        if est == str(n+1):
-                            chave_subsistema = "S" if subsistema == "SUL" else subsistema
-
-                            valores = [
-                                rv_values[chave_subsistema]["Pesado"].split('.')[0],
-                                rv_values[chave_subsistema]["Medio"].split('.')[0],
-                                rv_values[chave_subsistema]["Leve"].split('.')[0]
-                            ]
-
-                            primeiro_valor = valores[0]  # Primeiro valor sem modificação
-                            if len(primeiro_valor) < 5:
-                                primeiro_valor = primeiro_valor+'.'
-                            valores_formatados = [primeiro_valor] + [format_value(v) for v in valores[1:]]
-
-                            # Surv_valuesbstituir na linha original
-                            partes[4] = valores_formatados[0]+'.'  # Primeiro valor (sem alteração)
-                            if subsistema == "SUL":
-                                espaços = "    "
-                            if subsistema == "NE":
-                                espaços = "     "
-                            if subsistema == "N":
-                                espaços = "      "
-                            #nova_linha = " ".join(partes[:5]) + " " + " ".join(valores_formatados[1:]) + "\n"
-                            nova_linha = "".join(partes[0]) + "  "+''.join(partes[1]) + espaços+''.join(partes[2])+ "    "+''.join(partes[3])+"   "+''.join(valores_formatados[:])
-                            if len(valores_formatados[-1]+valores_formatados[-2]+valores_formatados[-3]) < 15:
-                                # Se a linha não tiver espaço suficiente para os valores formatados, adicionamos um espaço
-                                nova_linha = nova_linha + '0' + "\n"
-                            else:
-                                nova_linha = nova_linha + "\n"
-                            lines[i] = nova_linha
-
-            with open(dadger_path, "w", encoding=codificacao) as file:
-                file.writelines(lines)
-
-            print("Arquivo dadger atualizado com sucesso!")
-
-        except Exception as e:
-            print(f"Erro ao atualizar o arquivo dadger: {e}")
+        shutil.copy(caminho_dadger, destino_final)
+        caminho_copiado = os.path.join(destino_final, os.path.basename(caminho_dadger))
+        print(f"[OK] DADGER copiado para: {caminho_copiado}")
+        return caminho_copiado
 
 
-# Caminho do arquivo ZIP
-#zip_path = r"C:\Users\FelipeTartaroPereira\Downloads\Deck_PrevMes_20250421.zip"
-#df_resultado, df_com_rvx = extrair_e_processar_zip(zip_path)
+# =========================
+# Execução (exemplo)
+# =========================
 
-def copiar_dadger(destino_base, arquivo_dadger):
-    locale.setlocale(locale.LC_TIME, 'pt_BR.utf8')
-    # Obtém o mês e o dia atual
-    mes_atual = datetime.today().strftime('%B').encode('latin1').decode('utf-8')  # Nome do mês em português
-    dia_atual = datetime.today().strftime('%d')  # Número do dia
-    numero_mes = str(datetime.today().month)
-    # Constrói o caminho de destino
-    destino_final = os.path.join(destino_base, numero_mes+'_'+mes_atual, dia_atual)
+if __name__ == "__main__":
+    # Ajuste os caminhos conforme sua máquina
+    DADGER_PATH = r"C:\Users\FelipeTartaroPereira\Documents\LIPE\WEOL_AUTO\in\dadger.rv0"
+    DESTINO_BASE = r"C:\Users\FelipeTartaroPereira\Urca Energia Participações Ltda\Urca Energia - Geral\_Preços 2025\dadger_rvx_weol"
 
-    # Garante que o diretório de destino existe
-    os.makedirs(destino_final, exist_ok=True)
+    updater = WEOLDadgerUpdater(connection_string=config.CONNECTION_STRING_URCA)
+    codif = detectar_codificacao(DADGER_PATH)
+    updater.atualizar_dadger_com_weol(
+        caminho_dadger=DADGER_PATH,
+        codificacao=codif,
+        prox_rev=1
+    )
 
-    # Copia o arquivo para o destino
-    shutil.copy(arquivo_dadger, destino_final)
-
-    print(f"Arquivo {arquivo_dadger} copiado para {destino_final}")
-dadger_path = r"C:\Users\FelipeTartaroPereira\Documents\LIPE\WEOL_AUTO\dadger.rv0"
-destino_base = r"C:\Users\FelipeTartaroPereira\Urca Energia Participações Ltda\Urca Energia - Geral\_Preços 2025\dadger_rvx_weol"
-atualizar_dadger_rv_BDWEOL(dadger_path, detectar_codificacao(dadger_path),prox_REV=0)
-copiar_dadger(destino_base, dadger_path)
-#################INSERÇÃO MANUAL SEM BANCO DE DADOS########################
-# def atualizar_dadger_rv(dadger_path, df, codificacao):
-#     RV_TOTAL_MES = contar_RV(df.columns[1])
-#     for n in range(RV_TOTAL_MES-int(dadger_path[-1])):
-#         try:
-#             rv_values = {}
-#             for col in df.columns[1:-3]:
-#                 #if df[col][0] == dadger_path[-3:-1]+str(int(dadger_path[-1])+n):
-#                 if df[col][0] == df.loc[0][1+(3*n)]:
-#                     patamar = df[col][1]
-#                     for i in range(2, len(df)):
-#                         subsistema = df["Semanas"][i]
-#                         if subsistema not in rv_values:
-#                             rv_values[subsistema] = {}
-#                         rv_values[subsistema][patamar] = df[col][i]
-
-#             with open(dadger_path, "r", encoding=codificacao) as file:
-#                 lines = file.readlines()
-
-#             for i, line in enumerate(lines):
-#                 if line.startswith("PQ"):
-#                     partes = line.split()
-#                     if len(partes) < 5:
-#                         continue
-
-#                     registro = partes[1]
-#                     subsistema = registro.split("_")[0]
-
-#                     if subsistema in ["SUL", "NE", "N"] and registro.endswith("_EOL"):
-#                         est = partes[3]
-#                         if est == str(n+1):
-#                             chave_subsistema = "S" if subsistema == "SUL" else subsistema
-
-#                             valores = [
-#                                 rv_values[chave_subsistema]["Pesado"].split('.')[0],
-#                                 rv_values[chave_subsistema]["Medio"].split('.')[0],
-#                                 rv_values[chave_subsistema]["Leve"].split('.')[0]
-#                             ]
-
-#                             primeiro_valor = valores[0]  # Primeiro valor sem modificação
-#                             valores_formatados = [primeiro_valor+'.'] + [format_value(v) for v in valores[1:]]
-
-#                             # Surv_valuesbstituir na linha original
-#                             partes[4] = valores_formatados[0]+'.'  # Primeiro valor (sem alteração)
-#                             if subsistema == "SUL":
-#                                 espaços = "    "
-#                             if subsistema == "NE":
-#                                 espaços = "     "
-#                             if subsistema == "N":
-#                                 espaços = "      "
-#                             #nova_linha = " ".join(partes[:5]) + " " + " ".join(valores_formatados[1:]) + "\n"
-#                             nova_linha = "".join(partes[0]) + "  "+''.join(partes[1]) + espaços+''.join(partes[2])+ "    "+''.join(partes[3])+"   "+''.join(valores_formatados[:])
-#                             if len(valores_formatados[-1]+valores_formatados[-2]+valores_formatados[-3]) < 15:
-#                                 # Se a linha não tiver espaço suficiente para os valores formatados, adicionamos um espaço
-#                                 nova_linha = nova_linha + '0' + "\n"
-#                             else:
-#                                 nova_linha = nova_linha + "\n"
-#                             lines[i] = nova_linha
-
-#             with open(dadger_path, "w", encoding=codificacao) as file:
-#                 file.writelines(lines)
-
-#             print("Arquivo dadger atualizado com sucesso!")
-
-#         except Exception as e:
-#             print(f"Erro ao atualizar o arquivo dadger: {e}")
-##atualizar_dadger_rv(dadger_path, df_com_rvx, codificacao)
+    # Copia o arquivo atualizado para o repositório com estrutura mês/dia
+    updater.copiar_dadger(destino_base=DESTINO_BASE, caminho_dadger=DADGER_PATH)
