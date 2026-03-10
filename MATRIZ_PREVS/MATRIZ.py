@@ -48,18 +48,25 @@ SENS_SYSTEMATIC_BIAS = 0.03  # 3 pontos percentuais
 
 def _adjust_delta_with_bias(delta: float, bias: float = SENS_SYSTEMATIC_BIAS) -> float:
     """
-    Aumenta o MÓDULO do delta em 'bias', preservando o sinal:
-      delta>0  -> delta + bias
-      delta<0  -> delta - bias
-      delta==0 -> delta (sem ajuste)
-    Exemplos: -0.20 -> -0.23 ; +0.05 -> +0.08 ; 0.00 -> 0.00
+    Aplica viés sistemático aumentando o módulo do delta,
+    preservando o sinal e impedindo mudança de sinal.
+
+    Regras:
+      - delta > 0  → tenta delta + bias, mas não deixa ficar < 0
+      - delta < 0  → tenta delta - bias, mas não deixa ficar > 0
+      - delta == 0 → não ajusta
     """
     if delta > 0:
-        return delta + bias
+        adjusted = delta + bias
+        return adjusted if adjusted > 0 else delta
+
     elif delta < 0:
-        return delta - bias
+        adjusted = delta - bias
+        return adjusted if adjusted < 0 else delta
+
     else:
         return delta
+
 
 # ---------------- Parser numérico robusto (pt/BR/en) ---------------- #
 def parse_num_br_any(x):
